@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>학교 3D</title>
+<meta name="claude:search" content="학교 운동장과 천막 지붕 피구장을 걸어 다니며 구경하는 3D 게임입니다. 운동장에는 축구 골대 두 개가 있고, 피구장에서는 학생들이 파란 공을 던지고 피하며 맞으면 아웃됩니다. 조이스틱이나 WASD로 움직이고 화면을 끌어서 돌립니다.">
+<style>
+:root{--hud-bg:rgba(0,0,0,.5);--hud-fg:#fff;--bg:#87ceeb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hud-bg:rgba(0,0,0,.6);--bg:#1b2a44}}
+:root[data-theme="dark"]{--hud-bg:rgba(0,0,0,.6);--bg:#1b2a44}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);touch-action:none;user-select:none;-webkit-user-select:none;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-tap-highlight-color:transparent}
+#hud{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));left:10px;color:var(--hud-fg);background:var(--hud-bg);font-size:13px;line-height:1.6;padding:8px 12px;border-radius:10px;pointer-events:none;max-width:70%}
+#hud .a{color:#ff7b7b}#hud .b{color:#ffe27a}
+#msg{color:#a6ff96}
+#me{color:#ffd23f}
+#menu{position:fixed;inset:0;z-index:50;display:flex;align-items:center;background:linear-gradient(90deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.8) 38%,rgba(0,0,0,.35) 62%,rgba(0,0,0,0) 85%);touch-action:none}
+#menuList{padding-left:calc(28px + env(safe-area-inset-left,0px));min-width:150px}
+#mMain,#mGender{display:flex;flex-direction:column;gap:6px}
+.mBtn{background:none;border:0;color:#fff;font-size:30px;font-weight:800;text-align:left;padding:10px 0;letter-spacing:1px;cursor:pointer;font-family:inherit}
+.mBtn:active{color:#ffd23f}
+.mBtn.off{opacity:.35;pointer-events:none}
+#mDev{flex-direction:column;gap:12px;max-width:min(86vw,420px);color:#fff;font-size:16px;line-height:1.5}
+#mDev .t{font-size:24px;font-weight:800}
+#mDev a{color:#8ab4ff;word-break:break-all}
+#mAuth{flex-direction:column;gap:10px;max-width:min(86vw,360px);color:#fff}
+#mAuth .t{font-size:24px;font-weight:800}
+#authIn{font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);color:#fff;user-select:text;-webkit-user-select:text}
+#authMsg{min-height:20px;color:#ff9b9b;font-size:14px}
+#devHello{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:calc(20px + env(safe-area-inset-left,0px));color:#fff;font-size:15px;font-weight:700}
+#exitScr{position:fixed;inset:0;z-index:60;background:#000;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-size:18px}
+#exitScr button{padding:12px 24px;border-radius:26px;border:2px solid rgba(255,255,255,.6);background:none;color:#fff;font-size:16px;font-weight:700}
+body.inMenu #hud,body.inMenu #mob,
